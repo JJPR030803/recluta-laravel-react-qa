@@ -1,0 +1,17 @@
+#!/bin/sh
+
+echo "🔍 Running Pint..."
+./vendor/bin/pint --test
+if [ $? -ne 0 ]; then
+    echo "❌ Formatting issues found. Run 'composer lint:fix' to fix."
+    exit 1
+fi
+
+echo "🔍 Running PHPStan..."
+./vendor/bin/phpstan analyse --no-progress
+if [ $? -ne 0 ]; then
+    echo "❌ PHPStan failed. Fix type errors before committing."
+    exit 1
+fi
+
+echo "✅ All checks passed."

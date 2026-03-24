@@ -1,0 +1,10 @@
+#!/bin/sh
+
+echo "🔍 Running full QA suite..."
+composer qa
+if [ $? -ne 0 ]; then
+    echo "❌ QA failed. Fix all issues before pushing."
+    exit 1
+fi
+
+echo "✅ All checks passed."
